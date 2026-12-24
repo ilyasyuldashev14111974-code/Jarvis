@@ -244,8 +244,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         actions: [
           IconButton(
             tooltip: _overlayActive
-                ? 'Hide floating bubble'
-                : 'Show floating bubble',
+                ? 'Скрыть плавающее окно'
+                : 'Показать плавающее окно',
             onPressed: _toggleOverlay,
             icon: Icon(
               _overlayActive ? Icons.bubble_chart : Icons.bubble_chart_outlined,
@@ -253,7 +253,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
             ),
           ),
           IconButton(
-            tooltip: 'Settings',
+            tooltip: 'Настройки',
             icon: Icon(Icons.settings_outlined,
                 color: isJarvis ? const Color(0xFF00E5FF) : null),
             onPressed: () => Navigator.of(
@@ -316,7 +316,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    'Chat sessions & task history',
+                    'История чатов и заданий',
                     style: theme.textTheme.bodySmall?.copyWith(
                       color: theme.colorScheme.onSurfaceVariant,
                     ),
@@ -333,7 +333,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                   child: CircularProgressIndicator(strokeWidth: 2.5),
                 ),
                 title: Text(
-                  _executor.currentGoal ?? 'Running task…',
+                  _executor.currentGoal ?? 'Выполняется задание…',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
@@ -342,7 +342,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                   ),
                 ),
                 subtitle: const Text(
-                  'Live session in progress',
+                  'Сеанс выполняется',
                   style: TextStyle(fontSize: 11),
                 ),
                 onTap: () => Navigator.of(context).pop(),
@@ -350,11 +350,11 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
             ListTile(
               leading: const Icon(Icons.add_comment_outlined),
               title: const Text(
-                'New chat',
+                'Новый чат',
                 style: TextStyle(fontWeight: FontWeight.w600),
               ),
               subtitle: const Text(
-                'Clear the live transcript',
+                'Очистить текущую переписку',
                 style: TextStyle(fontSize: 11),
               ),
               enabled: !_executor.isBusy,
@@ -367,7 +367,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 4, 20, 4),
               child: Text(
-                'PRODUCTIVITY SUITE',
+                'ИНСТРУМЕНТЫ ДЛЯ РАБОТЫ',
                 style: TextStyle(
                   fontSize: 11,
                   fontWeight: FontWeight.w800,
@@ -378,7 +378,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
             ),
             ListTile(
               leading: const Icon(Icons.checklist_outlined),
-              title: const Text('Tasks & To-Do', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
+              title: const Text('Задачи и список дел', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
               subtitle: Text(
                 '${TodoService.instance.pendingItems.length} pending items',
                 style: const TextStyle(fontSize: 11),
@@ -390,7 +390,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
             ),
             ListTile(
               leading: const Icon(Icons.calendar_month_outlined),
-              title: const Text('Calendar & Schedule', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
+              title: const Text('Календарь и расписание', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
               subtitle: Text(
                 '${CalendarReminderService.instance.items.length} scheduled events',
                 style: const TextStyle(fontSize: 11),
@@ -402,7 +402,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
             ),
             ListTile(
               leading: const Icon(Icons.menu_book_outlined),
-              title: const Text('Notes & Knowledge Base', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
+              title: const Text('Заметки и база знаний', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
               subtitle: Text(
                 '${NotesKnowledgeService.instance.notes.length} notes stored',
                 style: const TextStyle(fontSize: 11),
@@ -414,9 +414,9 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
             ),
             ListTile(
               leading: const Icon(Icons.alt_route_rounded, color: Color(0xFF00E5FF)),
-              title: const Text('Multi-Task Decoupler', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
+              title: const Text('Параллельное выполнение задач', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
               subtitle: const Text(
-                'Chaotic Brain Dump parallel engine',
+                'Параллельная обработка нескольких задач',
                 style: TextStyle(fontSize: 11),
               ),
               onTap: () {
@@ -432,7 +432,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 4, 20, 4),
               child: Text(
-                'RECENT SESSIONS',
+                'ПОСЛЕДНИЕ СЕАНСЫ',
                 style: TextStyle(
                   fontSize: 11,
                   fontWeight: FontWeight.w800,
@@ -445,7 +445,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
               Padding(
                 padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
                 child: Text(
-                  'No saved sessions yet.\nRun a task and it will appear here.',
+                  'Сохранённых сеансов пока нет.\nВыполните задание — оно появится здесь.',
                   style: theme.textTheme.bodySmall?.copyWith(
                     color: theme.colorScheme.onSurfaceVariant,
                     height: 1.5,
@@ -485,7 +485,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         ),
       ),
       trailing: IconButton(
-        tooltip: 'Delete session',
+        tooltip: 'Удалить сеанс',
         icon: const Icon(Icons.delete_outline, size: 18),
         onPressed: () => _executor.deleteHistoryEntry(entry.id),
       ),
@@ -601,7 +601,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
               ),
             ),
             IconButton(
-              tooltip: _executor.isPaused ? 'Resume' : 'Pause',
+              tooltip: _executor.isPaused ? 'Продолжить' : 'Пауза',
               icon: Icon(
                 _executor.isPaused
                     ? Icons.play_arrow_rounded
@@ -611,7 +611,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                   _executor.isPaused ? _executor.resume() : _executor.pause(),
             ),
             IconButton(
-              tooltip: 'Cancel task',
+              tooltip: 'Отменить задание',
               icon: const Icon(Icons.stop_rounded, color: AppTheme.danger),
               onPressed: _executor.cancel,
             ),
@@ -799,7 +799,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                     ),
                     const SizedBox(width: 4),
                     IconButton(
-                      tooltip: 'Voice input',
+                      tooltip: 'Голосовой ввод',
                       onPressed: _busy ? null : _toggleListening,
                       icon: Icon(
                         _listening ? Icons.mic : Icons.mic_none_rounded,
@@ -825,7 +825,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                         ],
                       ),
                       child: IconButton(
-                        tooltip: isAgent ? 'Run task' : 'Send',
+                        tooltip: isAgent ? 'Выполнить задание' : 'Отправить',
                         onPressed: _busy ? null : () => _submit(_inputController.text),
                         icon: const Icon(Icons.arrow_upward_rounded, color: Colors.white, size: 20),
                         padding: const EdgeInsets.all(8),
@@ -906,7 +906,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                 proactive.dismissSuggestion();
                 _submit(goal);
               },
-              child: const Text('Execute', style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700)),
+              child: const Text('Выполнить', style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700)),
             ),
             const SizedBox(width: 4),
             IconButton(
@@ -972,7 +972,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                           child: TextField(
                             controller: addController,
                             decoration: const InputDecoration(
-                              hintText: 'Add a new task...',
+                              hintText: 'Добавить новое задание…',
                               isDense: true,
                             ),
                           ),
@@ -984,15 +984,15 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                           items: const [
                             DropdownMenuItem(
                               value: TodoPriority.low,
-                              child: Text('Low', style: TextStyle(fontSize: 12)),
+                              child: Text('Низкий', style: TextStyle(fontSize: 12)),
                             ),
                             DropdownMenuItem(
                               value: TodoPriority.medium,
-                              child: Text('Med', style: TextStyle(fontSize: 12)),
+                              child: Text('Средний', style: TextStyle(fontSize: 12)),
                             ),
                             DropdownMenuItem(
                               value: TodoPriority.high,
-                              child: Text('High', style: TextStyle(fontSize: 12, color: Colors.red)),
+                              child: Text('Высокий', style: TextStyle(fontSize: 12, color: Colors.red)),
                             ),
                           ],
                           onChanged: (p) {
@@ -1023,7 +1023,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                           ? const Center(
                               child: Padding(
                                 padding: EdgeInsets.all(24),
-                                child: Text('No tasks created yet.'),
+                                child: Text('Заданий пока нет.'),
                               ),
                             )
                           : ListView.builder(
@@ -1132,7 +1132,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                           child: TextField(
                             controller: titleController,
                             decoration: const InputDecoration(
-                              hintText: 'Add reminder (e.g. "Doctor appointment")',
+                              hintText: 'Добавить напоминание (например, «Приём у врача»)',
                               isDense: true,
                             ),
                           ),
@@ -1161,10 +1161,10 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                       alignment: Alignment.centerRight,
                       child: TextButton.icon(
                         icon: const Icon(Icons.open_in_new, size: 16),
-                        label: const Text('Open Native Calendar', style: TextStyle(fontSize: 12)),
+                        label: const Text('Открыть календарь телефона', style: TextStyle(fontSize: 12)),
                         onPressed: () async {
                           await calendar.openNativeCalendarInsert(
-                            title: 'New Schedule',
+                            title: 'Новое событие',
                             beginTime: DateTime.now().add(const Duration(hours: 1)),
                           );
                         },
@@ -1179,7 +1179,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                           ? const Center(
                               child: Padding(
                                 padding: EdgeInsets.all(24),
-                                child: Text('No events scheduled.'),
+                                child: Text('Запланированных событий нет.'),
                               ),
                             )
                           : ListView.builder(
@@ -1253,7 +1253,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                         const SizedBox(width: 8),
                         const Expanded(
                           child: Text(
-                            'Notes & Knowledge Base',
+                            'Заметки и база знаний',
                             style: TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.w700,
@@ -1273,7 +1273,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                           child: TextField(
                             controller: searchController,
                             decoration: const InputDecoration(
-                              hintText: 'Search notes & knowledge...',
+                              hintText: 'Поиск по заметкам и базе знаний…',
                               prefixIcon: Icon(Icons.search, size: 18),
                               isDense: true,
                             ),
@@ -1285,7 +1285,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                         const SizedBox(width: 8),
                         IconButton.filled(
                           icon: const Icon(Icons.note_add_outlined, size: 20),
-                          tooltip: 'New note',
+                          tooltip: 'Новая заметка',
                           onPressed: () => _createNoteDialog(context, () {
                             setModalState(() {});
                             setState(() {});
@@ -1302,7 +1302,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                           ? const Center(
                               child: Padding(
                                 padding: EdgeInsets.all(24),
-                                child: Text('No notes found.'),
+                                child: Text('Заметки не найдены.'),
                               ),
                             )
                           : ListView.builder(
@@ -1351,26 +1351,26 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('New Note'),
+        title: const Text('Новая заметка'),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             TextField(
               controller: titleCtrl,
-              decoration: const InputDecoration(labelText: 'Title'),
+              decoration: const InputDecoration(labelText: 'Название'),
             ),
             const SizedBox(height: 10),
             TextField(
               controller: contentCtrl,
               maxLines: 4,
-              decoration: const InputDecoration(labelText: 'Content'),
+              decoration: const InputDecoration(labelText: 'Содержание'),
             ),
           ],
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(),
-            child: const Text('Cancel'),
+            child: const Text('Отмена'),
           ),
           FilledButton(
             onPressed: () async {
@@ -1378,14 +1378,14 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
               final content = contentCtrl.text.trim();
               if (content.isNotEmpty) {
                 await NotesKnowledgeService.instance.addNote(
-                  title: title.isEmpty ? 'Untitled Note' : title,
+                  title: title.isEmpty ? 'Без названия' : title,
                   content: content,
                 );
                 if (ctx.mounted) Navigator.of(ctx).pop();
                 onSaved();
               }
             },
-            child: const Text('Save Note'),
+            child: const Text('Сохранить заметку'),
           ),
         ],
       ),

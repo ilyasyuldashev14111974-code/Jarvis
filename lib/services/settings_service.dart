@@ -36,6 +36,11 @@ class SettingsService extends ChangeNotifier {
     if (_prefs?.getBool('ai_use_system_prompt') != true) {
       await _prefs?.setBool('ai_use_system_prompt', true);
     }
+    // Migrate the previous built-in English neural voice to Russian.
+    final savedNeuralVoice = _prefs?.getString('jarvis_neural_voice');
+    if (savedNeuralVoice == null || savedNeuralVoice == 'en-GB-RyanNeural') {
+      await _prefs?.setString('jarvis_neural_voice', 'ru-RU-DmitryNeural');
+    }
   }
 
   // ------------------------------------------------------------------
@@ -248,9 +253,9 @@ class SettingsService extends ChangeNotifier {
   }
 
   /// Studio Neural Voice (Edge-TTS) for ultra-realistic human speech.
-  /// Defaults to en-GB-RyanNeural (Paul Bettany British JARVIS style).
+  /// Russian male neural voice is the default for Russian-language operation.
   String get jarvisNeuralVoice =>
-      _prefs?.getString('jarvis_neural_voice') ?? 'en-GB-RyanNeural';
+      _prefs?.getString('jarvis_neural_voice') ?? 'ru-RU-DmitryNeural';
   Future<void> setJarvisNeuralVoice(String value) async {
     await _prefs?.setString('jarvis_neural_voice', value);
     notifyListeners();

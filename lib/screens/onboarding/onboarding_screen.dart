@@ -124,12 +124,12 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                         duration: const Duration(milliseconds: 300),
                         curve: Curves.easeOutCubic,
                       ),
-                      child: const Text('Back'),
+                      child: const Text('Назад'),
                     ),
                   const Spacer(),
                   FilledButton(
                     onPressed: _next,
-                    child: Text(_page == 3 ? 'Get Started' : 'Continue'),
+                    child: Text(_page == 3 ? 'Начать работу' : 'Продолжить'),
                   ),
                 ],
               ),
@@ -177,40 +177,40 @@ class _OnboardingScreenState extends State<OnboardingScreen>
     return _pageShell(
       theme,
       icon: Icons.shield_outlined,
-      title: 'Meet J.A.R.V.I.S.',
-      subtitle: 'Your next-generation Stark autonomous AI companion & phone co-pilot. '
-          'Voice-first intelligence, mid-air air gestures, live charging telemetry, '
-          'and autonomous device automation.',
+      title: 'Знакомьтесь — J.A.R.V.I.S.',
+      subtitle: 'Ваш интеллектуальный помощник и управляющий смартфоном. '
+          'Голосовое управление, жесты в воздухе, мониторинг зарядки '
+          'и автоматизация устройства.',
       children: [
         _featureRow(
           theme,
           Icons.record_voice_over_rounded,
-          'Hands-Free Voice Intelligence',
-          'Speak naturally with British neural voice, daily calendar & agenda briefings, and full phone actions.',
+          'Голосовое управление без рук',
+          'Общайтесь голосом, получайте сводку календаря и управляйте функциями телефона.',
         ),
         _featureRow(
           theme,
           Icons.pan_tool_rounded,
-          'Iron Man Zero-Touch Air Gestures',
-          'Wave your hand in mid-air to skip music, hover to pause/play, or double-wave to capture screenshots.',
+          'Управление жестами в воздухе',
+          'Двигайте рукой перед экраном, чтобы переключать музыку, ставить её на паузу и делать снимки экрана.',
         ),
         _featureRow(
           theme,
           Icons.view_in_ar_rounded,
-          'Dual 3D Hologram HUD',
-          'Switch between the spinning Arc Reactor core and the 3D Iron Man hologram suit with reactive color shifts.',
+          'Трёхмерный голографический интерфейс',
+          'Переключайтесь между реактором дугового типа и трёхмерной голограммой.',
         ),
         _featureRow(
           theme,
           Icons.security_rounded,
-          'Cyber Defense & Sentry Mode',
-          'Tactical anti-theft watchdog siren, Code Black emergency lockout, Wi-Fi device audit, and airspace radar.',
+          'Защита устройства',
+          'Сигнализация при попытке кражи, экстренная блокировка и проверка устройств Wi-Fi.',
         ),
         _featureRow(
           theme,
           Icons.translate_rounded,
-          'Polyglot Diplomat & Optical Solver',
-          'Real-time spoken translation across 14+ languages and camera HUD solver for equations, code, and bills.',
+          'Переводчик и распознаватель изображений',
+          'Перевод речи более чем на 14 языков и распознавание уравнений, кода и документов камерой.',
         ),
       ],
     );
@@ -275,9 +275,9 @@ class _OnboardingScreenState extends State<OnboardingScreen>
     return _pageShell(
       theme,
       icon: Icons.accessibility_new_outlined,
-      title: 'Enable screen control',
-      subtitle: 'PrivateAgent works through an Android accessibility service. '
-          'This is what lets it read the screen and tap buttons for you.',
+      title: 'Включить управление экраном',
+      subtitle: 'JARVIS использует специальную службу специальных возможностей Android. '
+          'Она позволяет читать содержимое экрана и нажимать кнопки вместо вас.',
       children: [
         Card(
           child: Padding(
@@ -295,14 +295,14 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                 Expanded(
                   child: Text(
                     _serviceEnabled
-                        ? 'PrivateAgent Screen Control is enabled'
-                        : 'PrivateAgent Screen Control is OFF',
+                        ? 'Управление экраном JARVIS включено'
+                        : 'Управление экраном JARVIS выключено',
                     style: theme.textTheme.titleSmall
                         ?.copyWith(fontWeight: FontWeight.w600),
                   ),
                 ),
                 IconButton(
-                  tooltip: 'Re-check',
+                  tooltip: 'Проверить снова',
                   onPressed: _refreshServiceState,
                   icon: const Icon(Icons.refresh),
                 ),
@@ -314,19 +314,19 @@ class _OnboardingScreenState extends State<OnboardingScreen>
         FilledButton.icon(
           onPressed: () => _automation.openAccessibilitySettings(),
           icon: const Icon(Icons.settings_accessibility),
-          label: const Text('Open Accessibility Settings'),
+          label: const Text('Открыть специальные возможности'),
         ),
         const SizedBox(height: 10),
         OutlinedButton.icon(
           onPressed: () => _automation.openAppInfoSettings(),
           icon: const Icon(Icons.info_outline),
-          label: const Text('Open App Info (Android 13+ restricted settings)'),
+          label: const Text('Открыть сведения о приложении'),
         ),
         const SizedBox(height: 16),
         Text(
-          'On Android 13 and newer you may need to open App Info → ⋮ menu → '
-          '"Allow restricted settings" first, then enable "PrivateAgent '
-          'Screen Control" under Accessibility → Downloaded apps.',
+          'На Android 13 и новее откройте сведения о приложении → меню ⋮ → '
+          '"Разрешить ограниченные настройки", затем включите "JARVIS '
+          'Управление экраном" в разделе специальных возможностей.',
           style: theme.textTheme.bodySmall?.copyWith(
               color: theme.colorScheme.onSurfaceVariant, height: 1.5),
         ),
@@ -337,9 +337,9 @@ class _OnboardingScreenState extends State<OnboardingScreen>
     return _pageShell(
       theme,
       icon: Icons.key_outlined,
-      title: 'Connect an AI brain',
-      subtitle: 'Pick an OpenAI-compatible provider and paste your API key. '
-          'You can change this any time in Settings.',
+      title: 'Подключить искусственный интеллект',
+      subtitle: 'Выберите совместимого ИИ-провайдера и вставьте свой API-ключ. '
+          'Позже это можно изменить в настройках.',
       children: [
         Wrap(
           spacing: 8,
@@ -361,9 +361,9 @@ class _OnboardingScreenState extends State<OnboardingScreen>
           Padding(
             padding: const EdgeInsets.only(bottom: 12),
             child: Text(
-              'Ollama runs fully on your machine — no API key needed. '
-              'Start it with OLLAMA_HOST=0.0.0.0 ollama serve, then use '
-              'adb reverse tcp:11434 tcp:11434 so the phone can reach it.',
+              'Ollama работает на вашем устройстве — API-ключ не требуется. '
+              'Запустите OLLAMA_HOST=0.0.0.0 ollama serve, затем выполните '
+              'adb reverse tcp:11434 tcp:11434, чтобы телефон мог подключиться.',
               style: theme.textTheme.bodySmall?.copyWith(
                   color: theme.colorScheme.onSurfaceVariant, height: 1.5),
             ),
@@ -373,15 +373,15 @@ class _OnboardingScreenState extends State<OnboardingScreen>
           obscureText: true,
           onChanged: (v) => _settings.setApiKey(v),
           decoration: const InputDecoration(
-            labelText: 'API key',
+            labelText: 'API-ключ',
             hintText: 'sk-…',
             prefixIcon: Icon(Icons.vpn_key_outlined),
           ),
         ),
         const SizedBox(height: 12),
         Text(
-          'The key is stored only on this device. The model can be changed '
-          'later (default: ${_settings.model}).',
+          'Ключ хранится только на этом устройстве. Модель можно изменить '
+          'позже (по умолчанию: ${_settings.model}).',
           style: theme.textTheme.bodySmall?.copyWith(
               color: theme.colorScheme.onSurfaceVariant, height: 1.5),
         ),
@@ -393,15 +393,15 @@ class _OnboardingScreenState extends State<OnboardingScreen>
     return _pageShell(
       theme,
       icon: Icons.verified_user_outlined,
-      title: 'Optional permissions',
-      subtitle: 'These unlock voice commands, the floating bubble, '
-          'notifications and contact search. Skip anything you don\'t need.',
+      title: 'Дополнительные разрешения',
+      subtitle: 'Эти разрешения включают голосовые команды, плавающее окно, '
+          'уведомления и поиск контактов. Можно пропустить ненужные.',
       children: [
         _permissionTile(
           theme,
           icon: Icons.mic_none,
-          title: 'Microphone',
-          subtitle: 'Speak tasks instead of typing them',
+          title: 'Микрофон',
+          subtitle: 'Диктуйте задания вместо ввода текста',
           onTap: () async {
           await Permission.microphone.request();
         },
@@ -409,8 +409,8 @@ class _OnboardingScreenState extends State<OnboardingScreen>
         _permissionTile(
           theme,
           icon: Icons.notifications_none,
-          title: 'Notifications',
-          subtitle: 'Task progress and completion alerts',
+          title: 'Уведомления',
+          subtitle: 'Сообщения о ходе и завершении заданий',
           onTap: () async {
             await Permission.notification.request();
           },
@@ -418,8 +418,8 @@ class _OnboardingScreenState extends State<OnboardingScreen>
         _permissionTile(
           theme,
           icon: Icons.contacts_outlined,
-          title: 'Contacts',
-          subtitle: '“Call Mom”-style commands',
+          title: 'Контакты',
+          subtitle: 'Команды вроде «Позвони маме»',
           onTap: () async {
             await Permission.contacts.request();
           },
@@ -427,8 +427,8 @@ class _OnboardingScreenState extends State<OnboardingScreen>
         _permissionTile(
           theme,
           icon: Icons.bubble_chart_outlined,
-          title: 'Floating bubble',
-          subtitle: 'Control the agent while using other apps',
+          title: 'Плавающее окно',
+          subtitle: 'Управляйте JARVIS во время работы в других приложениях',
           onTap: () async {
             await FlutterOverlayWindow.requestPermission();
           },

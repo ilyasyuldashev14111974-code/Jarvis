@@ -225,7 +225,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                 Expanded(
                   child: _screenStyleOption(
                     theme: theme,
-                    title: 'Arc Reactor',
+                    title: 'Реактор дуги',
                     subtitle: '3D Spherical Core & Gyroscope',
                     icon: Icons.blur_circular_rounded,
                     isSelected: currentStyle == JarvisScreenStyle.arcReactor,
@@ -449,7 +449,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                 ),
                 const SizedBox(width: 10),
                 IconButton.filledTonal(
-                  tooltip: 'Test voice',
+                  tooltip: 'Проверить голос',
                   icon: const Icon(Icons.volume_up_rounded, size: 22),
                   onPressed: () async {
                     await VoiceService.instance.speak(
@@ -498,17 +498,17 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                 ),
                 ButtonSegment(
                   value: PersonalityArchetype.companion,
-                  label: Text('Friend', style: TextStyle(fontSize: 11)),
+                  label: Text('Дружелюбный', style: TextStyle(fontSize: 11)),
                   icon: Icon(Icons.favorite_outline, size: 16),
                 ),
                 ButtonSegment(
                   value: PersonalityArchetype.cyberpunk,
-                  label: Text('Cyber', style: TextStyle(fontSize: 11)),
+                  label: Text('Кибернетический', style: TextStyle(fontSize: 11)),
                   icon: Icon(Icons.terminal, size: 16),
                 ),
                 ButtonSegment(
                   value: PersonalityArchetype.executive,
-                  label: Text('Exec', style: TextStyle(fontSize: 11)),
+                  label: Text('Деловой', style: TextStyle(fontSize: 11)),
                   icon: Icon(Icons.business_center_outlined, size: 16),
                 ),
               ],
@@ -528,15 +528,15 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
               segments: const [
                 ButtonSegment(
                   value: FormalityLevel.casual,
-                  label: Text('Casual', style: TextStyle(fontSize: 12)),
+                  label: Text('Непринуждённый', style: TextStyle(fontSize: 12)),
                 ),
                 ButtonSegment(
                   value: FormalityLevel.balanced,
-                  label: Text('Balanced', style: TextStyle(fontSize: 12)),
+                  label: Text('Сбалансированный', style: TextStyle(fontSize: 12)),
                 ),
                 ButtonSegment(
                   value: FormalityLevel.formal,
-                  label: Text('Formal', style: TextStyle(fontSize: 12)),
+                  label: Text('Официальный', style: TextStyle(fontSize: 12)),
                 ),
               ],
               selected: {personality.formality},
@@ -555,15 +555,15 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
               segments: const [
                 ButtonSegment(
                   value: HumorLevel.none,
-                  label: Text('None', style: TextStyle(fontSize: 12)),
+                  label: Text('Нет', style: TextStyle(fontSize: 12)),
                 ),
                 ButtonSegment(
                   value: HumorLevel.subtle,
-                  label: Text('Subtle', style: TextStyle(fontSize: 12)),
+                  label: Text('Лёгкий', style: TextStyle(fontSize: 12)),
                 ),
                 ButtonSegment(
                   value: HumorLevel.high,
-                  label: Text('High Wit', style: TextStyle(fontSize: 12)),
+                  label: Text('Остроумный', style: TextStyle(fontSize: 12)),
                 ),
               ],
               selected: {personality.humor},
@@ -716,7 +716,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                           }
                         },
                         child:
-                            const Text('Test', style: TextStyle(fontSize: 12)),
+                            const Text('Проверить', style: TextStyle(fontSize: 12)),
                       ),
                     ],
                   ),
@@ -932,7 +932,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                     minimumSize: Size.zero,
                   ),
                   icon: const Icon(Icons.open_in_new, size: 14),
-                  label: const Text('Toggle', style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold)),
+                  label: const Text('Переключить', style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold)),
                   onPressed: () async {
                     if (await FlutterOverlayWindow.isActive()) {
                       await FlutterOverlayWindow.closeOverlay();
@@ -1038,7 +1038,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
               children: [
                 OutlinedButton.icon(
                   icon: const Icon(Icons.memory, size: 14),
-                  label: const Text('Check Specs', style: TextStyle(fontSize: 11)),
+                  label: const Text('Проверить характеристики', style: TextStyle(fontSize: 11)),
                   onPressed: () async {
                     final spoken = await SystemDiagnosticsService.instance.getDiagnosticsSpoken();
                     await VoiceService.instance.speak(spoken);
@@ -1051,7 +1051,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                 ),
                 OutlinedButton.icon(
                   icon: const Icon(Icons.apps, size: 14),
-                  label: const Text('Top Apps', style: TextStyle(fontSize: 11)),
+                  label: const Text('Популярные приложения', style: TextStyle(fontSize: 11)),
                   onPressed: () async {
                     final spoken = await AppUsageService.instance.getInstalledAppsSpoken();
                     await VoiceService.instance.speak(spoken);
@@ -1064,7 +1064,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                 ),
                 OutlinedButton.icon(
                   icon: const Icon(Icons.pie_chart_outline, size: 14),
-                  label: const Text('Screen Time', style: TextStyle(fontSize: 11)),
+                  label: const Text('Экранное время', style: TextStyle(fontSize: 11)),
                   onPressed: () async {
                     final spoken = await AppUsageService.instance.getTopUsedAppsSpoken();
                     await VoiceService.instance.speak(spoken);
@@ -1077,7 +1077,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                 ),
                 OutlinedButton.icon(
                   icon: const Icon(Icons.note_add_outlined, size: 14),
-                  label: const Text('Write Song File', style: TextStyle(fontSize: 11)),
+                  label: const Text('Создать музыкальный файл', style: TextStyle(fontSize: 11)),
                   onPressed: () async {
                     const song = 'Electric Horizons by J.A.R.V.I.S.\nNeon pulses through the titanium frame...';
                     final res = await PhoneStorageService.instance.createFile(
@@ -1255,8 +1255,8 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
             ListTile(
               contentPadding: EdgeInsets.zero,
               leading: const Icon(Icons.pan_tool_outlined, color: cyan),
-              title: const Text('Iron Man Zero-Touch Air Gestures'),
-              subtitle: const Text('Wave or hover hand above proximity sensor to skip, pause, or screenshot'),
+              title: const Text('Бесконтактное управление жестами'),
+              subtitle: const Text('Проведите рукой над датчиком, чтобы переключить, приостановить или сделать снимок экрана'),
               trailing: ElevatedButton(
                 style: ElevatedButton.styleFrom(
                   backgroundColor: cyan.withValues(alpha: 0.15),
@@ -1270,7 +1270,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                     builder: (_) => const AirGesturesHudWidget(),
                   );
                 },
-                child: const Text('Air HUD'),
+                child: const Text('Воздушный интерфейс'),
               ),
             ),
             const SizedBox(height: 8),
@@ -1279,8 +1279,8 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
             ListTile(
               contentPadding: EdgeInsets.zero,
               leading: const Icon(Icons.bolt, color: Color(0xFFFFD54F)),
-              title: const Text('Arc Reactor Charging Telemetry'),
-              subtitle: const Text('Cinematic glowing HUD & vocal wattage telemetry upon charger connection'),
+              title: const Text('Мониторинг зарядки реактора'),
+              subtitle: const Text('Световой интерфейс и голосовая информация о зарядке при подключении зарядного устройства'),
               trailing: ElevatedButton(
                 style: ElevatedButton.styleFrom(
                   backgroundColor: const Color(0xFFFFD54F).withValues(alpha: 0.15),
@@ -1294,7 +1294,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                     builder: (_) => const ArcReactorChargingDialog(),
                   );
                 },
-                child: const Text('Test HUD'),
+                child: const Text('Проверить интерфейс'),
               ),
             ),
             const SizedBox(height: 8),
@@ -1303,8 +1303,8 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
             ListTile(
               contentPadding: EdgeInsets.zero,
               leading: const Icon(Icons.translate, color: Color(0xFF64B5F6)),
-              title: const Text('Polyglot Diplomat (Live Translator)'),
-              subtitle: const Text('Two-way real-time voice interpreter between 14+ international languages'),
+              title: const Text('Многоязычный переводчик'),
+              subtitle: const Text('Голосовой перевод в реальном времени между более чем 14 языками'),
               trailing: ElevatedButton(
                 style: ElevatedButton.styleFrom(
                   backgroundColor: const Color(0xFF64B5F6).withValues(alpha: 0.15),
@@ -1318,7 +1318,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                     builder: (_) => const PolyglotDiplomatDialog(),
                   );
                 },
-                child: const Text('Translate'),
+                child: const Text('Перевести'),
               ),
             ),
             const SizedBox(height: 8),
@@ -1350,8 +1350,8 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
             ListTile(
               contentPadding: EdgeInsets.zero,
               leading: const Icon(Icons.picture_in_picture_alt, color: Color(0xFFBA68C8)),
-              title: const Text('Holographic Floating Co-Pilot'),
-              subtitle: const Text('Universal Arc Reactor bubble over other apps (WhatsApp, Chrome, Amazon)'),
+              title: const Text('Плавающий голографический помощник'),
+              subtitle: const Text('Плавающее окно помощника поверх других приложений'),
               trailing: ElevatedButton(
                 style: ElevatedButton.styleFrom(
                   backgroundColor: const Color(0xFFBA68C8).withValues(alpha: 0.15),
@@ -1363,13 +1363,13 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                   if (mounted) {
                     ScaffoldMessenger.of(context).showSnackBar(
                       const SnackBar(
-                        content: Text('Floating Co-Pilot overlay active on screen'),
+                        content: Text('Плавающее окно помощника активно на экране'),
                         behavior: SnackBarBehavior.floating,
                       ),
                     );
                   }
                 },
-                child: const Text('Launch'),
+                child: const Text('Запустить'),
               ),
             ),
             const SizedBox(height: 8),
@@ -1378,7 +1378,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
             ListTile(
               contentPadding: EdgeInsets.zero,
               leading: const Icon(Icons.radar, color: Color(0xFF00E676)),
-              title: const Text('Airspace & Satellite Radar'),
+              title: const Text('Радар воздушного пространства и спутников'),
               subtitle: const Text('"Jarvis, what\'s flying above me?" — Live ADS-B flights and ISS orbital passes'),
               trailing: ElevatedButton(
                 style: ElevatedButton.styleFrom(
@@ -1393,7 +1393,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                     builder: (_) => const AirspaceRadarDialog(),
                   );
                 },
-                child: const Text('Radar'),
+                child: const Text('Радар'),
               ),
             ),
             const SizedBox(height: 8),
@@ -1402,8 +1402,8 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
             ListTile(
               contentPadding: EdgeInsets.zero,
               leading: const Icon(Icons.document_scanner_outlined, color: Color(0xFFFFB300)),
-              title: const Text('Real-Time Optical HUD Solver'),
-              subtitle: const Text('Point camera at math equations, monitor stack traces, or split dinner bills'),
+              title: const Text('Оптический помощник в реальном времени'),
+              subtitle: const Text('Наведите камеру на уравнение, системный журнал или счёт в ресторане'),
               trailing: ElevatedButton(
                 style: ElevatedButton.styleFrom(
                   backgroundColor: const Color(0xFFFFB300).withValues(alpha: 0.15),
@@ -1417,7 +1417,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                     builder: (_) => const OpticalSolverDialog(),
                   );
                 },
-                child: const Text('Solve AR'),
+                child: const Text('Решить'),
               ),
             ),
             const SizedBox(height: 8),
@@ -1426,7 +1426,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
             ListTile(
               contentPadding: EdgeInsets.zero,
               leading: const Icon(Icons.security, color: cyan),
-              title: const Text('Network Security & Wi-Fi Scanner'),
+              title: const Text('Проверка безопасности сети и Wi-Fi'),
               subtitle: const Text('Sweeps local subnet, parses ARP MAC addresses, probes RTSP IP cameras and SSH ports'),
               trailing: ElevatedButton(
                 style: ElevatedButton.styleFrom(
@@ -1441,7 +1441,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                     builder: (_) => const NetworkAuditDialog(),
                   );
                 },
-                child: const Text('Audit LAN'),
+                child: const Text('Проверить сеть'),
               ),
             ),
           ],
@@ -1548,7 +1548,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                 width: double.infinity,
                 child: OutlinedButton.icon(
                   icon: const Icon(Icons.fiber_manual_record_outlined, size: 16),
-                  label: const Text('Start Recording Macro Demonstration'),
+                  label: const Text('Начать запись макроса'),
                   onPressed: () {
                     _showStartMacroDialog();
                   },
@@ -1612,14 +1612,14 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                           ),
                           IconButton(
                             icon: const Icon(Icons.play_arrow_outlined, size: 20),
-                            tooltip: 'Replay Macro',
+                            tooltip: 'Повторить макрос',
                             onPressed: () async {
                               await recorder.replaySkill(skill);
                             },
                           ),
                           IconButton(
                             icon: const Icon(Icons.delete_outline, size: 18),
-                            tooltip: 'Delete Macro',
+                            tooltip: 'Удалить макрос',
                             onPressed: () async {
                               await recorder.deleteSkill(skill.id);
                               setState(() {});
@@ -1640,7 +1640,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Record New Autonomous Macro'),
+        title: const Text('Записать новый макрос'),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -1653,9 +1653,9 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
             TextField(
               controller: controller,
               decoration: const InputDecoration(
-                labelText: 'Macro Goal',
+                labelText: 'Цель макроса',
                 border: OutlineInputBorder(),
-                hintText: 'e.g. Order usual coffee in Starbucks',
+                hintText: 'Например: заказать мой обычный кофе',
               ),
             ),
           ],
@@ -1714,7 +1714,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
             TextFormField(
               initialValue: _settings.homeAssistantUrl,
               decoration: const InputDecoration(
-                labelText: 'Home Assistant Base URL',
+                labelText: 'Адрес Home Assistant',
                 hintText: 'http://homeassistant.local:8123',
                 prefixIcon: Icon(Icons.link, size: 18),
                 border: OutlineInputBorder(),
@@ -1730,7 +1730,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
               initialValue: _settings.homeAssistantToken,
               obscureText: true,
               decoration: const InputDecoration(
-                labelText: 'Long-Lived Access Token (Bearer)',
+                labelText: 'Постоянный токен доступа',
                 hintText: 'eyJhbGciOi...',
                 prefixIcon: Icon(Icons.key_outlined, size: 18),
                 border: OutlineInputBorder(),
@@ -1745,7 +1745,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
             TextFormField(
               initialValue: _settings.smartHomeDefaultEntity,
               decoration: const InputDecoration(
-                labelText: 'Default Target Entity ID',
+                labelText: 'ID устройства по умолчанию',
                 hintText: 'light.living_room',
                 prefixIcon: Icon(Icons.lightbulb_outline, size: 18),
                 border: OutlineInputBorder(),
@@ -1768,7 +1768,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                             child: CircularProgressIndicator(strokeWidth: 2),
                           )
                         : const Icon(Icons.network_check, size: 16),
-                    label: const Text('Test Connection', style: TextStyle(fontSize: 12)),
+                    label: const Text('Проверить соединение', style: TextStyle(fontSize: 12)),
                     onPressed: smartHome.isConnecting
                         ? null
                         : () async {
@@ -1803,7 +1803,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                       );
                     }
                   },
-                  child: const Text('Turn ON', style: TextStyle(fontSize: 12)),
+                  child: const Text('Включить', style: TextStyle(fontSize: 12)),
                 ),
                 const SizedBox(width: 6),
                 FilledButton.tonal(
@@ -1822,7 +1822,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                       );
                     }
                   },
-                  child: const Text('Turn OFF', style: TextStyle(fontSize: 12)),
+                  child: const Text('Выключить', style: TextStyle(fontSize: 12)),
                 ),
               ],
             ),
@@ -1864,7 +1864,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
             TextFormField(
               initialValue: _settings.commuteHomeAddress,
               decoration: const InputDecoration(
-                labelText: 'Home / Origin Address',
+                labelText: 'Домашний адрес',
                 hintText: 'e.g. 10 Downing Street or Downtown',
                 prefixIcon: Icon(Icons.home_outlined, size: 18),
                 border: OutlineInputBorder(),
@@ -1879,7 +1879,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
             TextFormField(
               initialValue: _settings.commuteWorkAddress,
               decoration: const InputDecoration(
-                labelText: 'Work / Standard Destination',
+                labelText: 'Рабочий адрес',
                 hintText: 'e.g. Tech Park or Stark Tower',
                 prefixIcon: Icon(Icons.business_outlined, size: 18),
                 border: OutlineInputBorder(),
@@ -2156,7 +2156,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                 children: [
                   OutlinedButton.icon(
                     icon: const Icon(Icons.nightlight_round, size: 14),
-                    label: const Text('Test Night Mode', style: TextStyle(fontSize: 12)),
+                    label: const Text('Проверить ночной режим', style: TextStyle(fontSize: 12)),
                     onPressed: () {
                       ProactiveAgentService.instance.testProactivePrompt('night');
                       ScaffoldMessenger.of(context).showSnackBar(
@@ -2169,7 +2169,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                   ),
                   OutlinedButton.icon(
                     icon: const Icon(Icons.menu_book, size: 14),
-                    label: const Text('Test Study Protocol', style: TextStyle(fontSize: 12)),
+                    label: const Text('Проверить режим учёбы', style: TextStyle(fontSize: 12)),
                     onPressed: () {
                       ProactiveAgentService.instance.testProactivePrompt('study');
                       ScaffoldMessenger.of(context).showSnackBar(
@@ -2182,7 +2182,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                   ),
                   OutlinedButton.icon(
                     icon: const Icon(Icons.calendar_today, size: 14),
-                    label: const Text('Test Meeting Alert', style: TextStyle(fontSize: 12)),
+                    label: const Text('Проверить напоминание о встрече', style: TextStyle(fontSize: 12)),
                     onPressed: () {
                       ProactiveAgentService.instance.testProactivePrompt('meeting');
                       ScaffoldMessenger.of(context).showSnackBar(
@@ -2195,7 +2195,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                   ),
                   OutlinedButton.icon(
                     icon: const Icon(Icons.check_circle_outline, size: 14),
-                    label: const Text('Test Tasks Review', style: TextStyle(fontSize: 12)),
+                    label: const Text('Проверить обзор заданий', style: TextStyle(fontSize: 12)),
                     onPressed: () {
                       ProactiveAgentService.instance.testProactivePrompt('todo');
                       ScaffoldMessenger.of(context).showSnackBar(
@@ -2313,7 +2313,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                 ),
                 OutlinedButton.icon(
                   icon: const Icon(Icons.manage_search_rounded, size: 18),
-                  label: const Text('Manage', style: TextStyle(fontSize: 12)),
+                  label: const Text('Управление', style: TextStyle(fontSize: 12)),
                   onPressed: () => _showMemoryFactsSheet(),
                 ),
               ],
@@ -2326,7 +2326,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                   foregroundColor: theme.colorScheme.error,
                 ),
                 icon: const Icon(Icons.delete_forever_outlined, size: 18),
-                label: const Text('Wipe All Conversational Memory'),
+                label: const Text('Очистить всю историю общения'),
                 onPressed: () => _confirmWipeMemory(),
               ),
             ),
@@ -2412,7 +2412,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                           ? const Center(
                               child: Padding(
                                 padding: EdgeInsets.all(24),
-                                child: Text('No facts stored yet.'),
+                                child: Text('Сохранённых фактов пока нет.'),
                               ),
                             )
                           : ListView.builder(
@@ -2453,7 +2453,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Wipe All Memory?'),
+        title: const Text('Очистить всю память?'),
         content: const Text(
           'This will permanently delete all cross-session dialogue history, learned preferences, and stored facts. This action cannot be undone.',
         ),
@@ -2476,7 +2476,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                 setState(() {});
               }
             },
-            child: const Text('Wipe All'),
+            child: const Text('Очистить всё'),
           ),
         ],
       ),
@@ -2659,7 +2659,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
               width: double.infinity,
               child: FilledButton.icon(
                 icon: const Icon(Icons.auto_mode_rounded, size: 18),
-                label: const Text('Evolve Now (Synthesize Memories & Skills)'),
+                label: const Text('Обновить память и навыки'),
                 onPressed: () async {
                   await _hermes.evolveContext();
                   if (mounted) {
@@ -2680,7 +2680,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
               width: double.infinity,
               child: OutlinedButton.icon(
                 icon: const Icon(Icons.restore_page_outlined, size: 18),
-                label: const Text('Reset All Context Files to Defaults'),
+                label: const Text('Сбросить контекстные файлы'),
                 onPressed: () => _confirmResetHermesAll(),
               ),
             ),
@@ -3035,7 +3035,7 @@ class _HermesMarkdownEditorSheetState
                       tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                     ),
                     icon: const Icon(Icons.restore, size: 14),
-                    label: const Text('Reset File', style: TextStyle(fontSize: 11)),
+                    label: const Text('Сбросить файл', style: TextStyle(fontSize: 11)),
                     onPressed: () async {
                       await widget.onReset();
                       if (context.mounted) {
@@ -3067,7 +3067,7 @@ class _HermesMarkdownEditorSheetState
                       ),
                       decoration: const InputDecoration(
                         border: InputBorder.none,
-                        hintText: 'Enter markdown content...',
+                        hintText: 'Введите текст в формате Markdown…',
                       ),
                     ),
                   ),
@@ -3099,7 +3099,7 @@ class _HermesMarkdownEditorSheetState
                             child: CircularProgressIndicator(strokeWidth: 2),
                           )
                         : const Icon(Icons.save_outlined),
-                    label: Text(_saving ? 'Saving...' : 'Save Changes to ${widget.fileName}'),
+                    label: Text(_saving ? 'Сохранение…' : 'Сохранить изменения: ${widget.fileName}'),
                     onPressed: _saving
                         ? null
                         : () async {

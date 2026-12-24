@@ -37,16 +37,16 @@ class _TaskHistoryScreenState extends State<TaskHistoryScreen> {
     final confirm = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Clear history?'),
-        content: const Text('All recorded task runs will be deleted.'),
+        title: const Text('Очистить историю?'),
+        content: const Text('Все записи о выполненных заданиях будут удалены.'),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('Cancel'),
+            child: const Text('Отмена'),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(ctx, true),
-            child: const Text('Clear'),
+            child: const Text('Очистить'),
           ),
         ],
       ),
@@ -60,11 +60,11 @@ class _TaskHistoryScreenState extends State<TaskHistoryScreen> {
     final entries = _executor.historyEntries;
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Task History'),
+        title: const Text('История заданий'),
         actions: [
           if (entries.isNotEmpty)
             IconButton(
-              tooltip: 'Clear all',
+              tooltip: 'Очистить всё',
               icon: const Icon(Icons.delete_sweep_outlined),
               onPressed: _clearAll,
             ),
@@ -78,11 +78,11 @@ class _TaskHistoryScreenState extends State<TaskHistoryScreen> {
                   Icon(Icons.history_toggle_off,
                       size: 48, color: theme.colorScheme.outline),
                   const SizedBox(height: 12),
-                  Text('No tasks yet',
+                  Text('Заданий пока нет',
                       style: theme.textTheme.titleMedium
                           ?.copyWith(fontWeight: FontWeight.w600)),
                   const SizedBox(height: 4),
-                  Text('Run your first task from the home screen.',
+                  Text('Запустите первое задание с главного экрана.',
                       style: theme.textTheme.bodySmall?.copyWith(
                           color: theme.colorScheme.onSurfaceVariant)),
                 ],
@@ -148,7 +148,7 @@ class _TaskHistoryScreenState extends State<TaskHistoryScreen> {
                   subject: 'PrivateAgent task log',
                 )),
                 icon: const Icon(Icons.share_outlined, size: 16),
-                label: const Text('Share log'),
+                label: const Text('Поделиться журналом'),
               ),
             ),
             Container(
