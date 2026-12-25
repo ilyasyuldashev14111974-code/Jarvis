@@ -80,6 +80,7 @@ class ScreenCaptureService : Service() {
 
             val manager = getSystemService(Context.MEDIA_PROJECTION_SERVICE) as MediaProjectionManager
             val activeProjection = manager.getMediaProjection(resultCode, data)
+                ?: throw IllegalStateException("MediaProjection не была создана системой")
             projection = activeProjection
             activeProjection.registerCallback(object : MediaProjection.Callback() {
                 override fun onStop() {
