@@ -20,6 +20,7 @@ import '../../widgets/glass_widgets.dart';
 import '../../widgets/jarvis_hud_widget.dart';
 import '../../widgets/liquid_glass_mode_switcher.dart';
 import '../../widgets/status_chip.dart';
+import '../screen_guide/screen_guide_screen.dart';
 import '../sessions/session_detail_screen.dart';
 import '../settings/settings_screen.dart';
 
@@ -250,6 +251,16 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
             icon: Icon(
               _overlayActive ? Icons.bubble_chart : Icons.bubble_chart_outlined,
               color: isJarvis ? const Color(0xFF00E5FF) : null,
+            ),
+          ),
+          IconButton(
+            tooltip: 'Показать экран Джарвису',
+            icon: Icon(
+              Icons.screen_share_outlined,
+              color: isJarvis ? const Color(0xFF00E5FF) : null,
+            ),
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const ScreenGuideScreen()),
             ),
           ),
           IconButton(

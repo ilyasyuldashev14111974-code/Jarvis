@@ -72,6 +72,8 @@ class MainActivity : FlutterActivity() {
     private var playResult: MethodChannel.Result? = null
 
     private val cameraRequestCode = 9102
+    private val projectionRequestCode = 9103
+    private var pendingProjectionResult: MethodChannel.Result? = null
     private var pendingCameraResult: MethodChannel.Result? = null
     private var currentPhotoPath: String? = null
 
@@ -93,6 +95,26 @@ class MainActivity : FlutterActivity() {
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == projectionRequestCode) {
+            val result = pendingProjectionResult
+            pendingProjectionResult = null
+            if (resultCode == RESULT_OK && data != null) {
+                try {
+                    val serviceIntent = Intent(this, ScreenCaptureService::class.java).apply {
+                        action = ScreenCaptureService.ACTION_START
+                        putExtra(ScreenCaptureService.EXTRA_RESULT_CODE, resultCode)
+                        putExtra(ScreenCaptureService.EXTRA_RESULT_DATA, data)
+                    }
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) startForegroundService(serviceIntent) else startService(serviceIntent)
+                    result?.success(true)
+                } catch (e: Exception) {
+                    result?.error("PROJECTION_START_FAILED", e.message, null)
+                }
+            } else {
+                result?.success(false)
+            }
+            return
+        }
         if (requestCode == cameraRequestCode) {
             val result = pendingCameraResult
             pendingCameraResult = null
@@ -715,6 +737,16 @@ class MainActivity : FlutterActivity() {
         aChannel.setMethodCallHandler { call, result ->
                 val service = AgentAccessibilityService.instance
                 when (call.method) {
+                    "requestProjection" -> {
+                        if (pendingProjectionResult != null) {
+                            result.error("PROJECTION_PENDING", "Запрос записи экрана уже открыт", null)
+                        } else {
+                            val manager = getSystemService(Context.MEDIA_PROJECTION_SERVICE) as android.media.projection.MediaProjectionManager
+                            pendingProjectionResult = result
+                            startActivityForResult(manager.createScreenCaptureIntent(), projectionRequestCode)
+                        }
+                    }
+
                     "isServiceEnabled" -> result.success(
                         AgentAccessibilityService.isConnected
                     )
