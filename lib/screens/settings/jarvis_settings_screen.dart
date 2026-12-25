@@ -2245,23 +2245,6 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
               },
             ),
             const Divider(height: 20),
-            SwitchListTile(
-              contentPadding: EdgeInsets.zero,
-              title: const Text(
-                'Permission Confirmation for Sensitive Actions',
-                style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
-              ),
-              subtitle: const Text(
-                'Asks for explicit confirmation before sending messages, making calls, or executing high-impact device actions',
-                style: TextStyle(fontSize: 12),
-              ),
-              value: _settings.confirmRiskyActions,
-              onChanged: (val) async {
-                await _settings.setConfirmRiskyActions(val);
-                setState(() {});
-              },
-            ),
-            const Divider(height: 20),
             ListTile(
               contentPadding: EdgeInsets.zero,
               leading: Container(

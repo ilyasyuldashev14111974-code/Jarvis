@@ -307,7 +307,8 @@ class TaskExecutor extends ChangeNotifier {
       // 2. Skill memory fast path.
       if (settings.skillsEnabled) {
         final skill = await _skills.findMatch(goal);
-        if (skill != null) {
+        if (skill != null &&
+            skill.goal.trim().toLowerCase() == goal.trim().toLowerCase()) {
           _usedSkillReplay = true;
           _log(
             ChatMessage.system(

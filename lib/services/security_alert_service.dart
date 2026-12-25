@@ -42,7 +42,16 @@ class SecurityAlertService extends ChangeNotifier {
         lower.contains('factory reset') ||
         lower.contains('send message') ||
         lower.contains('send text') ||
-        lower.contains('call ')) {
+        lower.contains('call ') ||
+        lower.contains('отправ') ||
+        lower.contains('удал') ||
+        lower.contains('сотри') ||
+        lower.contains('куп') ||
+        lower.contains('покуп') ||
+        lower.contains('перев') ||
+        lower.contains('позвон') ||
+        lower.contains('вызови') ||
+        lower.contains('сброс')) {
       return SecurityAssessment(
         riskLevel: RiskLevel.high,
         reason: 'Sensitive operation: modifies external data, sends messages, or initiates calls.',

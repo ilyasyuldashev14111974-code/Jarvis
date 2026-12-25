@@ -2296,8 +2296,9 @@ Mastering the boundless road.
         _phase = JarvisPhase.executing;
         notifyListeners();
 
-        final match = WorkflowService.instance.findMatch(intent.toolArg ?? trimmed) ??
-            WorkflowService.instance.findMatch(trimmed);
+        // Match only against the user's original command. An AI-normalized
+        // tool argument must not turn a question into a hardware command.
+        final match = WorkflowService.instance.findMatch(trimmed);
 
         if (match != null) {
           await WorkflowService.instance.executeWorkflow(match);
@@ -2578,8 +2579,14 @@ Mastering the boundless road.
             lowerMsg.contains('inbox') ||
             lowerMsg.contains('what are') ||
             lowerMsg.contains('recent message') ||
-            lowerMsg.contains('new message') ||
-            lowerMsg.contains('read my sms');
+            lowerMsg.contains('read my sms') ||
+            lowerMsg.contains('прочитай смс') ||
+            lowerMsg.contains('прочитай сообщение') ||
+            lowerMsg.contains('покажи смс') ||
+            lowerMsg.contains('покажи входящие') ||
+            lowerMsg.contains('проверь смс') ||
+            lowerMsg.contains('проверь входящие') ||
+            lowerMsg.contains('входящие');
 
         if (isSmsCheck) {
           final smsReply = await InboxService.instance.getSmsSummary();
@@ -2588,21 +2595,105 @@ Mastering the boundless road.
           _statusMessage = 'SMS INBOX PROCESSED';
           notifyListeners();
           await _voice.speak(smsReply);
+          break;
+        }
+
+        final isDirectSend = RegExp(
+          r'^(?:отправь|отправить|напиши|написать|пошли|перешли|send|text)(?:\s|$)',
+          caseSensitive: false,
+        ).hasMatch(trimmed.trim());
+
+        if (isDirectSend) {
+          if (lowerMsg.contains('email') ||
+              lowerMsg.contains('почт') ||
+              lowerMsg.contains('электронное письмо')) {
+            const reply =
+                'Отправка электронной почты через поиск телефонных контактов пока не настроена. Я могу подготовить текст письма, но не буду подменять email отправкой SMS.';
+            _lastJarvisSpeech = reply;
+            _phase = JarvisPhase.speaking;
+            _statusMessage = 'EMAIL ROUTE NEEDS SETUP';
+            notifyListeners();
+            await _voice.speak(reply);
+            break;
+          }
+
+          final patterns = <RegExp>[
+            RegExp(
+              r'^(?:отправь|отправить|напиши|написать|пошли|перешли|send|text)\s+(?:сообщение\s+)?(.+?)\s+сообщение\s*[:—-]\s*(.+)$',
+              caseSensitive: false,
+            ),
+            RegExp(
+              r'^(?:отправь|отправить|напиши|написать|пошли|перешли)\s+сообщение\s+(?:для|кому)\s+(.+?)\s*[:—-]\s*(.+)$',
+              caseSensitive: false,
+            ),
+            RegExp(
+              r'^(?:отправь|отправить|напиши|написать|пошли|перешли)\s+(?:смс|sms|сообщение)\s+(?:для|кому)\s+(.+?)\s*[:—-]\s*(.+)$',
+              caseSensitive: false,
+            ),
+            RegExp(
+              r'^(?:send|text)\s+(?:a\s+)?message\s+(?:to|for)\s+(.+?)\s*[:—-]\s*(.+)$',
+              caseSensitive: false,
+            ),
+            RegExp(
+              r'^(?:send|text)\s+(.+?)\s+message\s*[:—-]\s*(.+)$',
+              caseSensitive: false,
+            ),
+          ];
+          RegExpMatch? parsed;
+          for (final pattern in patterns) {
+            parsed = pattern.firstMatch(trimmed.trim());
+            if (parsed != null) break;
+          }
+
+          String reply;
+          if (parsed == null ||
+              (parsed.group(1)?.trim().isEmpty ?? true) ||
+              (parsed.group(2)?.trim().isEmpty ?? true)) {
+            reply = 'Уточните, кому отправить сообщение и какой именно текст передать. Я не буду выбирать получателя или придумывать содержание.';
+          } else {
+            final recipientQuery = parsed.group(1)!.trim();
+            final body = parsed.group(2)!.trim();
+            final matches = await _system.searchContacts(recipientQuery, limit: 5);
+
+            if (matches.isEmpty) {
+              reply = 'Не нашёл контакт «$recipientQuery». Назовите имя так, как оно записано в телефонной книге.';
+            } else if (matches.length > 1) {
+              final names = matches.map((c) => c.name).join(', ');
+              reply = 'Нашёл несколько подходящих контактов: $names. Уточните, кому именно отправить.';
+            } else if (matches.single.phone?.trim().isEmpty ?? true) {
+              reply = 'У контакта ${matches.single.name} не найден номер телефона. Выберите другой контакт или дополните его номер в телефонной книге.';
+            } else {
+              final contact = matches.single;
+              final channel = lowerMsg.contains('whatsapp')
+                  ? MessageChannel.whatsapp
+                  : MessageChannel.sms;
+              final opened = await MessageDraftingService.instance.dispatchDraft(
+                MessageDraft(
+                  channel: channel,
+                  recipient: contact.phone!,
+                  body: body,
+                ),
+              );
+              final channelName = channel == MessageChannel.whatsapp ? 'WhatsApp' : 'SMS';
+              reply = opened
+                  ? 'Открыл $channelName для контакта ${contact.name} с указанным текстом. Осталось нажать кнопку отправки в самом приложении.'
+                  : 'Не удалось открыть $channelName для контакта ${contact.name}. Сообщение не отправлено.';
+            }
+          }
+
+          _lastJarvisSpeech = reply;
+          _phase = JarvisPhase.speaking;
+          _statusMessage = 'MESSAGE REQUEST PROCESSED';
+          notifyListeners();
+          await _voice.speak(reply);
         } else {
           final draftText = await MessageDraftingService.instance.draftMessageContent(prompt: trimmed);
-          final reply = 'I have prepared this message draft for you, sir: "$draftText". Would you like me to dispatch it?';
+          final reply = 'Черновик подготовлен: "$draftText". Я его не отправлял. Для отправки укажите получателя и точный текст сообщения.';
           _lastJarvisSpeech = reply;
           _phase = JarvisPhase.speaking;
           _statusMessage = 'MESSAGE DRAFT PREPARED';
           notifyListeners();
           await _voice.speak(reply);
-          await MessageDraftingService.instance.dispatchDraft(
-            MessageDraft(
-              channel: trimmed.toLowerCase().contains('whatsapp') ? MessageChannel.whatsapp : MessageChannel.sms,
-              recipient: '',
-              body: draftText,
-            ),
-          );
         }
         break;
 
@@ -2844,20 +2935,24 @@ Mastering the boundless road.
 
       case JarvisIntentType.action:
         final goal = intent.actionGoal ?? trimmed;
+        final risk = SecurityAlertService.instance.evaluateActionRisk(goal);
+        final isExplicitInstruction = RegExp(
+          r'^(?:(?:please|пожалуйста)[, ]+)?(?:(?:can|could)\s+you\s+|можешь\s+|сможешь\s+)?(?:send|text|call|delete|remove|buy|purchase|transfer|uninstall|reset|отправь|отправить|напиши|написать|позвони|позвонить|удали|удалить|купи|купить|переведи|перевести|сотри|сбрось|сбросить|перемести|оплати|оплатить)(?:\s|$)',
+          caseSensitive: false,
+        ).hasMatch(trimmed.trim());
 
-        // Foundation: Permission system check before risky actions
-        if (SettingsService.instance.confirmRiskyActions) {
-          final assessment = SecurityAlertService.instance.evaluateActionRisk(goal);
-          if (assessment.requiresConfirmation) {
-            final confirmPrompt = 'Sir, this action involves high-risk operations: ${assessment.reason}. Do you confirm execution?';
-            _lastJarvisSpeech = confirmPrompt;
-            _phase = JarvisPhase.speaking;
-            _statusMessage = 'CONFIRMATION REQUIRED // HIGH RISK';
-            notifyListeners();
-            await _voice.speak(confirmPrompt);
-            await SecurityAlertService.instance.dispatchSecurityAlert('High-risk operation prompted: $goal');
-            return;
-          }
+        // A direct imperative is the user's authorization. If the input is
+        // only a question or discussion that was misclassified as an action,
+        // ask for a clear instruction instead of executing it.
+        if (risk.requiresConfirmation && !isExplicitInstruction) {
+          const clarification =
+              'Это похоже на чувствительное действие, но я не услышал прямого поручения. Уточните, что именно нужно сделать.';
+          _lastJarvisSpeech = clarification;
+          _phase = JarvisPhase.speaking;
+          _statusMessage = 'WAITING FOR A CLEAR INSTRUCTION';
+          notifyListeners();
+          await _voice.speak(clarification);
+          return;
         }
 
         _currentTaskGoal = goal;

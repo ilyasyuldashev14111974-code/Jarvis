@@ -124,13 +124,16 @@ Respond ONLY with valid JSON array:
             case 'draft':
               final recipient = (task.params['recipient'] ?? 'Contact').toString();
               final msg = (task.params['message'] ?? '').toString();
-              await MessageDraftingService.instance.prepareDraft(
-                recipient: recipient,
-                platform: (task.params['platform'] ?? 'whatsapp').toString(),
-                draftText: msg,
-              );
+              if (msg.trim().isEmpty) {
+                task.executionStatus = 'failed';
+                task.resultSummary = 'Message draft skipped because its text was empty.';
+                break;
+              }
+              final prepared = await MessageDraftingService.instance
+                  .draftMessageContent(prompt: msg);
               task.executionStatus = 'success';
-              task.resultSummary = 'Draft prepped for $recipient: "$msg"';
+              task.resultSummary =
+                  'Draft prepared for $recipient (not sent): "$prepared"';
               break;
 
             case 'todo':

@@ -232,6 +232,29 @@ class WorkflowService extends ChangeNotifier {
     ).hasMatch(lower);
     if (isQuestion) return null;
 
+    // Russian question prefixes must be guarded too; otherwise a question
+    // mentioning a protocol could accidentally change device settings.
+    const russianQuestionPrefixes = [
+      'что ',
+      'кто ',
+      'где ',
+      'когда ',
+      'почему ',
+      'зачем ',
+      'как ',
+      'объясни ',
+      'расскажи ',
+      'найди ',
+      'поищи ',
+      'можешь ',
+      'можно ли ',
+      'есть ли ',
+      'что такое',
+    ];
+    if (russianQuestionPrefixes.any((prefix) => lower.startsWith(prefix))) {
+      return null;
+    }
+
     for (final w in _workflows) {
       for (final kw in w.triggerKeywords) {
         final kwLower = kw.toLowerCase().trim();

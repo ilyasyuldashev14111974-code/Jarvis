@@ -18,7 +18,7 @@ class MessageDraft {
   });
 }
 
-/// Message drafting and instant dispatch service for WhatsApp, SMS, and Email.
+/// Message drafting and explicit app-composer launch for WhatsApp, SMS, and Email.
 class MessageDraftingService {
   MessageDraftingService._();
   static final MessageDraftingService instance = MessageDraftingService._();
@@ -44,7 +44,7 @@ Write ONLY the exact message text to be sent — no greeting to the user, no exp
     }
   }
 
-  /// Helper to prepare and launch drafted message intent directly.
+  /// Builds a message draft without launching an app or sending it.
   Future<MessageDraft> prepareDraft({
     required String recipient,
     required String platform,
@@ -61,7 +61,7 @@ Write ONLY the exact message text to be sent — no greeting to the user, no exp
       body: draftText,
       subject: 'Draft for $recipient: $draftText',
     );
-    await dispatchDraft(draft);
+    // Preparing a draft must never launch an external app or send anything.
     return draft;
   }
 

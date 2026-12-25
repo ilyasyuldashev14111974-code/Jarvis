@@ -290,15 +290,6 @@ class SettingsService extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Permission system: prompts for explicit confirmation before high-risk operations
-  /// (e.g. sending messages, placing calls, deleting data, purchases).
-  bool get confirmRiskyActions =>
-      _prefs?.getBool('confirm_risky_actions') ?? true;
-  Future<void> setConfirmRiskyActions(bool value) async {
-    await _prefs?.setBool('confirm_risky_actions', value);
-    notifyListeners();
-  }
-
   ThemeMode get themeMode {
     final raw = _prefs?.getString('ui_theme_mode') ?? 'system';
     return ThemeMode.values.firstWhere(
