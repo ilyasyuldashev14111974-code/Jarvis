@@ -228,7 +228,7 @@ class _PolyglotDiplomatDialogState extends State<PolyglotDiplomatDialog> {
                           controller: _textController,
                           style: const TextStyle(color: Colors.white, fontSize: 13),
                           decoration: InputDecoration(
-                            hintText: 'Type phrase in ${_service.sourceLanguage}...',
+                            hintText: 'Введите фразу на языке: ${_service.sourceLanguage}…',
                             hintStyle: const TextStyle(color: Colors.white38, fontSize: 12),
                             filled: true,
                             fillColor: Colors.white.withValues(alpha: 0.06),

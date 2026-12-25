@@ -202,7 +202,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       if (mounted) {
         ScaffoldMessenger.of(
           context,
-        ).showSnackBar(SnackBar(content: Text('Overlay error: $e')));
+        ).showSnackBar(SnackBar(content: Text('Ошибка плавающего окна: $e')));
       }
     }
     await _refreshStates();

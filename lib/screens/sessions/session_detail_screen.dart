@@ -96,7 +96,7 @@ class _SessionDetailScreenState extends State<SessionDetailScreen> {
       ),
       body: messages.isEmpty
           ? Center(
-              child: Text('(no transcript recorded)',
+              child: Text('(расшифровка не сохранена)',
                   style: theme.textTheme.bodySmall?.copyWith(
                       color: theme.colorScheme.onSurfaceVariant)),
             )

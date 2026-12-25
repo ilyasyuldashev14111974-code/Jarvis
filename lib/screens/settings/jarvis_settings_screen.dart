@@ -226,7 +226,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                   child: _screenStyleOption(
                     theme: theme,
                     title: 'Реактор дуги',
-                    subtitle: '3D Spherical Core & Gyroscope',
+                    subtitle: 'Трёхмерное сферическое ядро и гироскоп',
                     icon: Icons.blur_circular_rounded,
                     isSelected: currentStyle == JarvisScreenStyle.arcReactor,
                     onTap: () async {
@@ -239,8 +239,8 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                 Expanded(
                   child: _screenStyleOption(
                     theme: theme,
-                    title: 'Jarvis',
-                    subtitle: '3D Iron Man Hologram Suit',
+                    title: 'Абу Зар',
+                    subtitle: 'Трёхмерная голографическая оболочка',
                     icon: Icons.accessibility_new_rounded,
                     isSelected: currentStyle == JarvisScreenStyle.jarvis,
                     onTap: () async {
@@ -343,11 +343,12 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
   // ---------------------------------------------------------------------------
   Widget _voiceCard(ThemeData theme) {
     final neuralVoiceOptions = [
-      ('en-GB-RyanNeural', 'Ryan (British Neural - Authentic Jarvis)', 'Paul Bettany style, warm, articulate & human'),
-      ('en-GB-ThomasNeural', 'Thomas (British Neural - Conversational)', 'Natural UK cadence and smooth phrasing'),
-      ('en-US-GuyNeural', 'Guy (US Neural - Studio Male)', 'Polished, authoritative US broadcaster tone'),
-      ('en-US-ChristopherNeural', 'Christopher (US Neural - Confident)', 'Direct, crisp and focused'),
-      ('en-IE-EmilyNeural', 'Emily (Irish Neural - F.R.I.D.A.Y.)', 'Charming, brisk Irish accent'),
+      ('ru-RU-DmitryNeural', 'Дмитрий (русский, мужской)', 'Спокойный, чёткий русский голос'),
+      ('en-GB-RyanNeural', 'Райан (британский)', 'Тёплый, выразительный британский голос'),
+      ('en-GB-ThomasNeural', 'Томас (британский)', 'Естественная британская манера речи'),
+      ('en-US-GuyNeural', 'Гай (американский)', 'Уверенный мужской голос'),
+      ('en-US-ChristopherNeural', 'Кристофер (американский)', 'Чёткая и собранная подача'),
+      ('en-IE-EmilyNeural', 'Эмили (ирландский)', 'Живой женский голос с ирландским акцентом'),
     ];
 
     return Card(
@@ -360,11 +361,11 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
             SwitchListTile(
               contentPadding: EdgeInsets.zero,
               title: const Text(
-                'Always-On Continuous Listening',
+                'Постоянное прослушивание',
                 style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
               ),
               subtitle: const Text(
-                'Desk mode: listens silently in the background, ignores room chatter, and wakes on "Hey Jarvis"',
+                'Фоновое прослушивание с активацией по ключевой фразе. Посторонние разговоры игнорируются.',
                 style: TextStyle(fontSize: 12),
               ),
               value: _settings.jarvisAlwaysOn,
@@ -384,11 +385,11 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
             SwitchListTile(
               contentPadding: EdgeInsets.zero,
               title: const Text(
-                'Ultra-Realistic Studio Neural Voice',
+                'Естественный нейросетевой голос',
                 style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
               ),
               subtitle: const Text(
-                'Broadcast-grade natural human voice synthesis (auto-falls back offline)',
+                'Естественная речь высокого качества. При отсутствии сети используется локальный голос.',
                 style: TextStyle(fontSize: 12),
               ),
               value: _settings.useNeuralVoice,
@@ -400,12 +401,12 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
             const SizedBox(height: 8),
 
             const Text(
-              'Voice Model & Personality',
+              'Модель и характер голоса',
               style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
             ),
             const SizedBox(height: 4),
             Text(
-              'Select the studio human voice for Jarvis spoken responses.',
+              'Выберите голос, которым Абу Зар будет отвечать.',
               style: theme.textTheme.bodySmall?.copyWith(
                 color: theme.colorScheme.onSurfaceVariant,
               ),
@@ -453,7 +454,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                   icon: const Icon(Icons.volume_up_rounded, size: 22),
                   onPressed: () async {
                     await VoiceService.instance.speak(
-                      'All systems operational, sir. Standing by for your command.',
+                      'Все системы работают нормально. Абу Зар готов к вашим командам.',
                     );
                   },
                 ),
@@ -478,7 +479,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const Text(
-              'Personality Archetype',
+              'Характер помощника',
               style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
             ),
             const SizedBox(height: 4),
@@ -493,7 +494,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
               segments: const [
                 ButtonSegment(
                   value: PersonalityArchetype.jarvis,
-                  label: Text('JARVIS', style: TextStyle(fontSize: 11)),
+                  label: Text('АБУ ЗАР', style: TextStyle(fontSize: 11)),
                   icon: Icon(Icons.shield_outlined, size: 16),
                 ),
                 ButtonSegment(
@@ -708,7 +709,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                           if (mounted) {
                             ScaffoldMessenger.of(context).showSnackBar(
                               SnackBar(
-                                content: Text('Triggered ${wf.name}'),
+                                content: Text('Запущен сценарий: ${wf.name}'),
                                 duration: const Duration(seconds: 2),
                                 behavior: SnackBarBehavior.floating,
                               ),
@@ -1089,7 +1090,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                     await VoiceService.instance.speak('I have created song.txt directly in your Download folder, sir.');
                     if (mounted) {
                       ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text(res['success'] == true ? msg : 'Error: ${res['message']}')),
+                        SnackBar(content: Text(res['success'] == true ? msg : 'Ошибка: ${res['message']}')),
                       );
                     }
                   },
@@ -1327,8 +1328,8 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
             ListTile(
               contentPadding: EdgeInsets.zero,
               leading: const Icon(Icons.lock_person_outlined, color: Colors.redAccent),
-              title: const Text('"Code Black" Deceptive Lockout'),
-              subtitle: const Text('Simulates catastrophic kernel panic. Unlock: 4 taps in top-right corner or voice override'),
+              title: const Text('Режим блокировки «Чёрный код»'),
+              subtitle: const Text('Имитирует критический сбой системы. Разблокировка: 4 нажатия в правом верхнем углу или голосовая команда.'),
               trailing: ElevatedButton(
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.red.withValues(alpha: 0.18),
@@ -1341,7 +1342,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                     MaterialPageRoute(builder: (_) => const CodeBlackScreen()),
                   );
                 },
-                child: const Text('Arm Black'),
+                child: const Text('Активировать'),
               ),
             ),
             const SizedBox(height: 8),
@@ -1379,7 +1380,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
               contentPadding: EdgeInsets.zero,
               leading: const Icon(Icons.radar, color: Color(0xFF00E676)),
               title: const Text('Радар воздушного пространства и спутников'),
-              subtitle: const Text('"Jarvis, what\'s flying above me?" — Live ADS-B flights and ISS orbital passes'),
+              subtitle: const Text('«Абу Зар, что летит надо мной?» — данные о воздушных судах и пролётах МКС в реальном времени'),
               trailing: ElevatedButton(
                 style: ElevatedButton.styleFrom(
                   backgroundColor: const Color(0xFF00E676).withValues(alpha: 0.15),
@@ -1427,7 +1428,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
               contentPadding: EdgeInsets.zero,
               leading: const Icon(Icons.security, color: cyan),
               title: const Text('Проверка безопасности сети и Wi-Fi'),
-              subtitle: const Text('Sweeps local subnet, parses ARP MAC addresses, probes RTSP IP cameras and SSH ports'),
+              subtitle: const Text('Проверяет локальную сеть, сетевые адреса и доступность IP-камер и SSH-портов.'),
               trailing: ElevatedButton(
                 style: ElevatedButton.styleFrom(
                   backgroundColor: cyan.withValues(alpha: 0.15),
@@ -1525,13 +1526,13 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                           backgroundColor: const Color(0xFFFF5252),
                         ),
                         icon: const Icon(Icons.stop, size: 16),
-                        label: const Text('Stop & Codify into AGENT.md'),
+                        label: const Text('Остановить и сохранить в AGENT.md'),
                         onPressed: () async {
                           final skill = await recorder.stopRecording();
                           if (mounted) {
                             ScaffoldMessenger.of(context).showSnackBar(
                               SnackBar(
-                                content: Text('Codified "${skill?.goal}" into AGENT.md!'),
+                                content: Text('Навык «${skill?.goal}» сохранён в AGENT.md!'),
                                 behavior: SnackBarBehavior.floating,
                               ),
                             );
@@ -1646,7 +1647,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const Text(
-              'Enter the natural language goal of this macro. Once recording starts, perform the actions in any app on your phone:',
+              'Опишите задачу для макроса обычными словами. После начала записи выполните нужные действия в любом приложении телефона:',
               style: TextStyle(fontSize: 12.5),
             ),
             const SizedBox(height: 12),
@@ -1663,11 +1664,11 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Cancel'),
+            child: const Text('Отмена'),
           ),
           FilledButton.icon(
             icon: const Icon(Icons.fiber_manual_record, size: 16),
-            label: const Text('Start Recording'),
+            label: const Text('Начать запись'),
             onPressed: () async {
               final goal = controller.text.trim();
               Navigator.pop(ctx);
@@ -1796,7 +1797,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                     if (mounted) {
                       ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(
-                          content: Text('Dispatched Light ON signal'),
+                          content: Text('Отправлена команда включения света'),
                           duration: Duration(seconds: 2),
                           behavior: SnackBarBehavior.floating,
                         ),
@@ -1815,7 +1816,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                     if (mounted) {
                       ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(
-                          content: Text('Dispatched Light OFF signal'),
+                          content: Text('Отправлена команда выключения света'),
                           duration: Duration(seconds: 2),
                           behavior: SnackBarBehavior.floating,
                         ),
@@ -2161,7 +2162,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                       ProactiveAgentService.instance.testProactivePrompt('night');
                       ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(
-                          content: Text('Testing Night Mode auto-speak... Say "Yes" or "No" to Jarvis.'),
+                          content: Text('Проверка ночного режима. Ответьте голосом: «Да» или «Нет».'),
                           duration: Duration(seconds: 3),
                         ),
                       );
@@ -2174,7 +2175,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                       ProactiveAgentService.instance.testProactivePrompt('study');
                       ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(
-                          content: Text('Testing Study Protocol prompt... Say "Yes" or "No" to Jarvis.'),
+                          content: Text('Проверка режима учёбы. Ответьте голосом: «Да» или «Нет».'),
                           duration: Duration(seconds: 3),
                         ),
                       );
@@ -2187,7 +2188,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                       ProactiveAgentService.instance.testProactivePrompt('meeting');
                       ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(
-                          content: Text('Testing Meeting Alert... Say "Yes" or "No" to Jarvis.'),
+                          content: Text('Проверка напоминания о встрече. Ответьте голосом: «Да» или «Нет».'),
                           duration: Duration(seconds: 3),
                         ),
                       );
@@ -2200,7 +2201,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                       ProactiveAgentService.instance.testProactivePrompt('todo');
                       ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(
-                          content: Text('Testing Tasks Review... Say "Yes" or "No" to Jarvis.'),
+                          content: Text('Проверка обзора задач. Ответьте голосом: «Да» или «Нет».'),
                           duration: Duration(seconds: 3),
                         ),
                       );
@@ -2460,7 +2461,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(),
-            child: const Text('Cancel'),
+            child: const Text('Отмена'),
           ),
           FilledButton(
             style: FilledButton.styleFrom(
@@ -2471,7 +2472,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
               await ConversationalMemoryService.instance.wipeAll();
               if (mounted) {
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('All memory wiped successfully.')),
+                  const SnackBar(content: Text('Память успешно очищена.')),
                 );
                 setState(() {});
               }
@@ -2601,7 +2602,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
               content: _hermes.soulMd,
               onTap: () => _openMarkdownEditor(
                 fileName: 'SOUL.md',
-                title: 'Core Identity & Behavioral Constitution',
+                title: 'Основная личность и правила поведения',
                 slotBadge: 'SLOT 1',
                 initialContent: _hermes.soulMd,
                 onSave: (val) => _hermes.updateSoul(val),
@@ -2623,7 +2624,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
               content: _hermes.userMd,
               onTap: () => _openMarkdownEditor(
                 fileName: 'USER.md',
-                title: 'Operator Profile & Learned Preferences',
+                title: 'Профиль пользователя и изученные предпочтения',
                 slotBadge: 'SLOT 2',
                 initialContent: _hermes.userMd,
                 onSave: (val) => _hermes.updateUser(val),
@@ -2645,7 +2646,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
               content: _hermes.agentMd,
               onTap: () => _openMarkdownEditor(
                 fileName: 'AGENT.md',
-                title: 'Operating Protocols & Self-Evolving Skills',
+                title: 'Рабочие протоколы и развиваемые навыки',
                 slotBadge: 'SLOT 3',
                 initialContent: _hermes.agentMd,
                 onSave: (val) => _hermes.updateAgent(val),
@@ -2665,7 +2666,7 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
                   if (mounted) {
                     ScaffoldMessenger.of(context).showSnackBar(
                       const SnackBar(
-                        content: Text('Hermes Engine evolved SOUL.md, USER.md & AGENT.md with latest telemetry!'),
+                        content: Text('Контекстные файлы SOUL.md, USER.md и AGENT.md обновлены.'),
                         duration: Duration(seconds: 2),
                         behavior: SnackBarBehavior.floating,
                       ),
@@ -2885,14 +2886,14 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Reset All Hermes Files?'),
+        title: const Text('Сбросить все файлы Hermes?'),
         content: const Text(
-          'This will revert SOUL.md, USER.md, and AGENT.md to their default Nous Research templates.',
+          'Файлы SOUL.md, USER.md и AGENT.md будут восстановлены из исходных шаблонов.',
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(),
-            child: const Text('Cancel'),
+            child: const Text('Отмена'),
           ),
           FilledButton(
             onPressed: () async {
@@ -2900,12 +2901,12 @@ class _JarvisSettingsScreenState extends State<JarvisSettingsScreen> {
               await _hermes.resetAll();
               if (mounted) {
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('All Hermes context files reset to defaults.')),
+                  const SnackBar(content: Text('Контекстные файлы Hermes восстановлены.')),
                 );
                 setState(() {});
               }
             },
-            child: const Text('Reset All'),
+            child: const Text('Сбросить всё'),
           ),
         ],
       ),
@@ -3041,7 +3042,7 @@ class _HermesMarkdownEditorSheetState
                       if (context.mounted) {
                         Navigator.of(context).pop();
                         ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(content: Text('Reset ${widget.fileName} to default template')),
+                          SnackBar(content: Text('Файл ${widget.fileName} восстановлен из шаблона')),
                         );
                       }
                     },
@@ -3109,7 +3110,7 @@ class _HermesMarkdownEditorSheetState
                               Navigator.of(context).pop();
                               ScaffoldMessenger.of(context).showSnackBar(
                                 SnackBar(
-                                  content: Text('Saved changes to ${widget.fileName}'),
+                                  content: Text('Изменения сохранены: ${widget.fileName}'),
                                   duration: const Duration(seconds: 2),
                                 ),
                               );

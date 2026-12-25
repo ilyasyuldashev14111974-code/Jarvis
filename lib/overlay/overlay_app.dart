@@ -294,7 +294,7 @@ class _OverlayAppState extends State<OverlayApp>
         ),
         IconButton(
           visualDensity: VisualDensity.compact,
-          tooltip: 'Close',
+          tooltip: 'Закрыть',
           icon: const Icon(Icons.close_rounded, color: Colors.white70, size: 20),
           onPressed: _collapse,
         ),
@@ -356,7 +356,7 @@ class _OverlayAppState extends State<OverlayApp>
                     padding: const EdgeInsets.symmetric(vertical: 6),
                   ),
                   icon: const Icon(Icons.refresh, size: 14),
-                  label: const Text('Rescan', style: TextStyle(fontSize: 11)),
+                  label: const Text('Обновить', style: TextStyle(fontSize: 11)),
                   onPressed: () => _sendCommand({'command': 'summarize_screen'}),
                 ),
               ),
@@ -371,7 +371,7 @@ class _OverlayAppState extends State<OverlayApp>
                     elevation: 0,
                   ),
                   icon: const Icon(Icons.volume_up, size: 14),
-                  label: const Text('Read Aloud', style: TextStyle(fontSize: 11)),
+                  label: const Text('Прочитать вслух', style: TextStyle(fontSize: 11)),
                   onPressed: () {
                     if (_screenSummary != null) {
                       _sendCommand({'command': 'jarvis_command', 'goal': 'speak ${_screenSummary!}'});
@@ -402,7 +402,7 @@ class _OverlayAppState extends State<OverlayApp>
           ),
           const SizedBox(height: 12),
           const Text(
-            'Screen Article Summarizer',
+            'Краткое содержание экрана',
             style: TextStyle(
               color: Colors.white,
               fontSize: 13,
@@ -411,7 +411,7 @@ class _OverlayAppState extends State<OverlayApp>
           ),
           const SizedBox(height: 4),
           const Text(
-            'Open any article or browser page,\nthen tap below for an executive summary.',
+            'Откройте статью или страницу в браузере,\nзатем нажмите кнопку ниже для краткого пересказа.',
             textAlign: TextAlign.center,
             style: TextStyle(color: Colors.white54, fontSize: 10.5, height: 1.4),
           ),
@@ -425,7 +425,7 @@ class _OverlayAppState extends State<OverlayApp>
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
             ),
             icon: const Icon(Icons.bolt, size: 16),
-            label: const Text('Summarize Current Screen', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
+            label: const Text('Кратко пересказать экран', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
             onPressed: () => _sendCommand({'command': 'summarize_screen'}),
           ),
         ],

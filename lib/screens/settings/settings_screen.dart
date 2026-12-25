@@ -456,9 +456,18 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final theme = Theme.of(context);
     final isAlwaysOn = _settings.jarvisAlwaysOn;
     final persona = PersonalityService.instance.archetype.name.toUpperCase();
-    final voice = _settings.jarvisNeuralVoice.split('-').length > 2
+    final voiceId = _settings.jarvisNeuralVoice.split('-').length > 2
         ? _settings.jarvisNeuralVoice.split('-')[2].replaceAll('Neural', '')
-        : 'Ryan';
+        : 'Dmitry';
+    final voice = switch (voiceId) {
+      'Dmitry' => 'Дмитрий',
+      'Ryan' => 'Райан',
+      'Thomas' => 'Томас',
+      'Guy' => 'Гай',
+      'Christopher' => 'Кристофер',
+      'Emily' => 'Эмили',
+      _ => voiceId,
+    };
 
     return GlassCard(
       borderRadius: 22,
@@ -510,7 +519,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         Row(
                           children: [
                             const Text(
-                              'J.A.R.V.I.S.',
+                              'АБУ ЗАР',
                               style: TextStyle(
                                 fontSize: 16.5,
                                 fontWeight: FontWeight.w900,
@@ -537,7 +546,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                                 ),
                               ),
                               child: Text(
-                                isAlwaysOn ? 'ALWAYS-ON ACTIVE' : 'STANDBY',
+                                isAlwaysOn ? 'АКТИВЕН' : 'ОЖИДАНИЕ',
                                 style: TextStyle(
                                   fontSize: 9.5,
                                   fontWeight: FontWeight.w800,
@@ -552,7 +561,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         ),
                         const SizedBox(height: 3),
                         Text(
-                          'Always-on ears, studio neural voice, personality, workflows & memory',
+                          'Голосовое управление, естественная речь, характер, сценарии и память',
                           style: TextStyle(
                             color: theme.colorScheme.onSurfaceVariant,
                             fontSize: 12,

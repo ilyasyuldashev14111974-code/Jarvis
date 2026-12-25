@@ -276,7 +276,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
       theme,
       icon: Icons.accessibility_new_outlined,
       title: 'Включить управление экраном',
-      subtitle: 'JARVIS использует специальную службу специальных возможностей Android. '
+      subtitle: 'Абу Зар использует специальную службу специальных возможностей Android. '
           'Она позволяет читать содержимое экрана и нажимать кнопки вместо вас.',
       children: [
         Card(
@@ -428,7 +428,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
           theme,
           icon: Icons.bubble_chart_outlined,
           title: 'Плавающее окно',
-          subtitle: 'Управляйте JARVIS во время работы в других приложениях',
+          subtitle: 'Управляйте Абу Заром во время работы в других приложениях',
           onTap: () async {
             await FlutterOverlayWindow.requestPermission();
           },
